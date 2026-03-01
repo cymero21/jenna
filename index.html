@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jenna's Secret Garden — Write Your World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel+Decorative:wght@400&family=Caveat:wght@400;600&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ── WELCOME MODAL ── -->
+  <div class="modal-overlay" id="welcomeModal">
+    <div class="modal">
+      <div class="modal-rose">🌹</div>
+      <p class="modal-eyebrow">A garden made for you</p>
+      <h1 class="modal-title">Jenna's<br><span>Secret Garden</span></h1>
+      <div class="modal-divider"></div>
+      <p class="modal-sub">
+        A place where your words live freely —<br>
+        dark, romantic, spicy, soft, or all at once.
+      </p>
+      <p class="modal-message">
+        "This was built for someone whose words<br>
+        deserve a beautiful home to live in.<br>
+        Write everything. Hold nothing back.<br>
+        This garden is yours alone."
+      </p>
+      <button class="modal-btn" id="enterBtn">Enter My Garden</button>
+      <p class="modal-note">— from someone who thinks you're extraordinary</p>
+    </div>
+  </div>
+
+  <!-- ── APP SHELL ── -->
+  <div class="app" id="appShell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <p class="brand-label">Your private world</p>
+        <div class="brand-name">
+          Jenna's
+          <span>Secret Garden</span>
+        </div>
+      </div>
+
+      <button class="new-btn" id="newPoemBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        New Poem
+      </button>
+
+      <div class="entries-list" id="entriesList">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="sidebar-bottom">
+        <p class="sidebar-note">"Pour your whole heart here. No one else gets to read this."</p>
+      </div>
+    </aside>
+
+    <!-- EDITOR -->
+    <main class="editor-area" id="editorArea">
+
+      <!-- TOOLBAR -->
+      <div class="toolbar" id="toolbar">
+        <div class="toolbar-left">
+          <select class="tag-select" id="tagSelect">
+            <option value="romance">Romance</option>
+            <option value="dark">Dark Romance</option>
+            <option value="spicy">Spicy</option>
+            <option value="love">Love</option>
+          </select>
+          <span class="char-count" id="charCount">0 words</span>
+        </div>
+        <button class="focus-toggle" id="focusToggleBtn">Focus Mode</button>
+        <button class="save-btn" id="saveBtn">Save</button>
+      </div>
+
+      <!-- ── EMPTY STATE (visible on page load) ── -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-rose">🌹</div>
+        <h2 class="empty-title">Your page awaits</h2>
+        <p class="empty-sub">
+          A private garden for your darkest romances,<br>
+          your softest loves, your most burning words.
+        </p>
+        <button class="start-writing-btn" id="startWritingBtn">
+          <span class="start-icon">✦</span>
+          Start Writing
+        </button>
+        <p class="empty-hint">Your poems are saved privately in your browser</p>
+      </div>
+
+      <!-- WRITING PANEL (hidden until entry opened) -->
+      <div id="writingPanel" class="writing-panel hidden">
+
+        <div class="title-wrapper">
+          <input
+            type="text"
+            class="poem-title-input"
+            id="poemTitle"
+            placeholder="Give your poem a name..."
+          >
+          <div class="title-line"></div>
+        </div>
+
+        <div class="mood-line">
+          <span class="mood-label">Mood</span>
+          <div class="mood-pills" id="moodPills">
+            <button class="mood-pill" data-mood="tender">Tender</button>
+            <button class="mood-pill" data-mood="passionate">Passionate</button>
+            <button class="mood-pill" data-mood="melancholic">Melancholic</button>
+            <button class="mood-pill" data-mood="fierce">Fierce</button>
+            <button class="mood-pill" data-mood="dreamy">Dreamy</button>
+            <button class="mood-pill" data-mood="dark">Dark</button>
+          </div>
+        </div>
+
+        <div class="writing-area">
+          <textarea
+            class="poem-textarea"
+            id="poemBody"
+            placeholder="Write freely here, Jenna. Let your words bleed onto the page — romantic, dark, soft, burning. No one watches. This is yours."
+          ></textarea>
+        </div>
+
+      </div><!-- end writingPanel -->
+
+    </main>
+  </div><!-- end app -->
+
+  <!-- MOBILE SIDEBAR TOGGLE -->
+  <button class="mobile-toggle" id="mobileToggle">✦</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
